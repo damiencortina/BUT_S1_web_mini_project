@@ -11,16 +11,18 @@
 <table class="table align-middle">
     <thead>
         <tr>
-            <th scope="col">#</th>
             <th scope="col">Libellé</th>
+            <th scope="col">#</th>
+            <th class="text-center" scope="col">Nombre de skis</th>
             <th class="text-end" scope="col">Actions</th>
         </tr>
     </thead>
     <tbody>
         {% for typeSki in typeSki %}
         <tr>
-            <th scope="row">{{typeSki.id}}</th>
             <td>{{typeSki.libelleType}}</td>
+            <td>{{typeSki.id}}</td>
+            <td class="text-center text-danger">{{typeSki.nombre_skis}}</td>
             <td class="text-end">
                 <a class="btn btn-outline-primary" href="/type-ski/edit?id={{typeSki.id}}" role="button">Modifier</a>
                 <a class="btn btn-outline-danger" href="/type-ski/delete?id={{typeSki.id}}" role="button">Supprimer</a>

@@ -30,11 +30,15 @@ def show_type_ski():
     cursor = get_db().cursor()
     cursor.execute(
         '''
-        SELECT *
-        FROM type_ski;
+        SELECT type_ski.libelleType, type_ski.id, COUNT(libelleType) AS nombre_skis
+        FROM type_ski
+        LEFT JOIN skis ON skis.typeSki_id = type_ski.id
+        GROUP BY type_ski.libelleType, type_ski.id
+        ORDER BY type_ski.libelleType;
         ''',
     )
     typeSki = cursor.fetchall()
+    print(typeSki)
     return render_template('type_ski/show_type_ski.html', typeSki=typeSki)
 
 
