@@ -2,17 +2,17 @@
 
 {% block header %}
 <div class="px-4 py-5 my-5 text-center">
-    <h1 class="display-5">Modifier le Type : <strong>{{typeSki.libelleType}}</strong></h1>
+    <h1 class="display-5">Modifier le Type : <strong>{{type_ski.libelle_type}}</strong></h1>
 </div>
 {% endblock header %}
 
 {% block body %}
 <form action="/type-ski/edit" method="post">
-    <input type="hidden" name="id" value="{{typeSki.id}}">
+    <input type="hidden" name="id" value="{{type_ski.id}}">
     <div class="mb-3">
-        <label for="libelleType" class="form-label">Libellé du type de ski</label>
-        <input required type="text" class="form-control" id="libelleType" name="libelleType" placeholder="Saisir le libellé du type de ski"
-               value="{{typeSki.libelleType}}">
+        <label for="libelle_type" class="form-label">Libellé du type de ski</label>
+        <input required type="text" class="form-control" id="libelle_type" name="libelle_type" placeholder="Saisir le libellé du type de ski"
+               value="{{type_ski.libelle_type}}">
     </div>
     <button type="submit" class="btn btn-primary">Valider</button>
 </form>

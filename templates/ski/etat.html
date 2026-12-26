@@ -20,13 +20,13 @@
     </tr>
     </thead>
     <tbody>
-    {% for typeSki in typesSki %}
+    {% for type_ski in types_ski %}
     <tr>
-        <td>{{typeSki.libelleType}}</td>
-        <td>{{typeSki.id}}</td>
-        <td class="text-center text-danger">{{typeSki.nombre_skis}}</td>
-        <td class="text-center text-danger">{{typeSki.cout_stock}}€</td>
-        <td class="text-center text-danger">{{typeSki.cout_stock_location}}€</td>
+        <td>{{type_ski.libelle_type}}</td>
+        <td>{{type_ski.id}}</td>
+        <td class="text-center text-danger">{{type_ski.nombre_skis}}</td>
+        <td class="text-center text-danger">{{type_ski.cout_stock}}€</td>
+        <td class="text-center text-danger">{{type_ski.cout_stock_location}}€</td>
     </tr>
     {% endfor %}
     </tbody>

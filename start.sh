@@ -6,7 +6,7 @@ docker network create network
 
 CONTAINER_NAME="skidb"
 export MARIADB_USER=skis
-export MARIADB_PASSWORD=typeski
+export MARIADB_PASSWORD=type_ski
 export MARIADB_ROOT_PASSWORD=my-secret-pw
 export MARIADB_DATABASE=skis
 

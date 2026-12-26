@@ -12,17 +12,17 @@
         <div class="col">
             <p class="fw-bold mb-3">Rechercher un modèle :</p>
             <div>
-                <label for="filter_word" class="form-label">XXX skis dont le nom contient</label>
+                <label for="filter_word" class="form-label">Skis dont le nom contient</label>
                 <input type="text" class="form-control" id="filter_word" name="filter_word">
             </div>
         </div>
         <div class="col">
             <p class="fw-bold mb-3">Rechercher par type :</p>
-            {% for typeSki in typesSki %}
+            {% for type_ski in types_ski %}
             <div class="form-check">
-                <input class="form-check-input" type="checkbox" value="{{typeSki.id}}" id="filter_on_type_{{typeSki.id}}">
-                <label class="form-check-label" for="filter_on_type_{{typeSki.id}}">
-                    {{typeSki.libelleType}}
+                <input class="form-check-input" type="checkbox" value="{{type_ski.id}}" id="filter_on_type_{{type_ski.id}}">
+                <label class="form-check-label" for="filter_on_type_{{type_ski.id}}">
+                    {{type_ski.libelle_type}}
                 </label>
             </div>
             {% endfor %}
@@ -45,19 +45,19 @@
     {% for ski in skis %}
     <div class="col-4">
         <div class="card mb-4">
-            <img src="{{ url_for('static', filename='images/'~ski.imageSki) }}"
+            <img src="{{ url_for('static', filename='images/'~ski.image_ski) }}"
                  class="card-img-top object-fit-cover custom-card-img pt-1"
-                 alt="{{ski.imageSki}}">
+                 alt="{{ski.image_ski}}">
             <div class="card-body">
-                <p class="card-title"><strong>{{ski.modeleSki}}</strong></p>
+                <p class="card-title"><strong>{{ski.modele_ski}}</strong></p>
             </div>
             <ul class="list-group list-group-flush">
-                <li class="list-group-item">Date d'achat : <strong>{{ski.dateAchat}}</strong></li>
+                <li class="list-group-item">Date d'achat : <strong>{{ski.date_achat}}</strong></li>
                 <li class="list-group-item">Etat : <strong>{{ski.etat}}</strong></li>
-                <li class="list-group-item">Prix d'achat : <strong>{{ski.prixAchat}}€</strong></li>
-                <li class="list-group-item">Prix de location : <strong>{{ski.prixLocation}}€</strong></li>
+                <li class="list-group-item">Prix d'achat : <strong>{{ski.prix_achat}}€</strong></li>
+                <li class="list-group-item">Prix de location : <strong>{{ski.prix_location}}€</strong></li>
                 <li class="list-group-item">Taille : <strong>{{ski.taille}}cm</strong></li>
-                <li class="list-group-item">Type : <strong>{{ski.typeSki_id}}</strong></li>
+                <li class="list-group-item">Type : <strong>{{ski.type_ski_id}}</strong></li>
             </ul>
         </div>
     </div>

@@ -2,7 +2,7 @@
 
 {% block header %}
 <div class="px-4 py-5 my-5 text-center">
-    <h1 class="display-5">Supprimer le Type : <strong>{{typeSki.libelleType}}</strong></h1>
+    <h1 class="display-5">Supprimer le Type : <strong>{{type_ski.libelle_type}}</strong></h1>
 </div>
 {% endblock header %}
 
@@ -22,10 +22,10 @@
     <tbody>
         {% for ski in skis %}
         <tr>
-            <td>{{ski.modeleSki}}</td>
-            <td class="text-center">{{ski.dateAchat}}</td>
+            <td>{{ski.modele_ski}}</td>
+            <td class="text-center">{{ski.date_achat}}</td>
             <td class="text-end">
-                <a class="btn btn-outline-danger" href="/ski/delete?id={{ski.id}}&type_ski={{typeSki.id}}" role="button">Supprimer</a>
+                <a class="btn btn-outline-danger" href="/ski/delete?id={{ski.id}}&type_ski={{type_ski.id}}" role="button">Supprimer</a>
             </td>
         </tr>
         {% endfor %}

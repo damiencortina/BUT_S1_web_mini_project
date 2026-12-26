@@ -12,7 +12,7 @@ def get_db():
         g.db = connect(
             host="skidb",
             user="skis",
-            password="typeski",
+            password="type_ski",
             database="skis",
             charset='utf8mb4',
             cursorclass=cursors.DictCursor,
@@ -30,15 +30,15 @@ def show_type_ski():
     cursor = get_db().cursor()
     cursor.execute(
         '''
-        SELECT type_ski.libelleType, type_ski.id, COUNT(skis.id) AS nombre_skis
+        SELECT type_ski.libelle_type, type_ski.id, COUNT(skis.id) AS nombre_skis
         FROM type_ski
-        LEFT JOIN skis ON skis.typeSki_id = type_ski.id
-        GROUP BY type_ski.libelleType, type_ski.id
-        ORDER BY type_ski.libelleType;
+        LEFT JOIN skis ON skis.type_ski_id = type_ski.id
+        GROUP BY type_ski.libelle_type, type_ski.id
+        ORDER BY type_ski.libelle_type;
         ''',
     )
     type_ski = cursor.fetchall()
-    return render_template('type_ski/show_type_ski.html', typeSki=type_ski)
+    return render_template('type_ski/show_type_ski.html', type_ski=type_ski)
 
 
 @app.route("/type-ski/add", methods=["GET"])
@@ -51,13 +51,13 @@ def valid_add_type_ski():
     cursor = get_db().cursor()
     cursor.execute(
         '''
-        INSERT INTO type_ski(libelleType)
+        INSERT INTO type_ski(libelle_type)
         VALUES (%s)
         ''',
-        (request.form.get('libelleType'),),
+        (request.form.get('libelle_type'),),
     )
     get_db().commit()
-    message = 'Type de ski ajouté - libellé : ' + str(request.form.get('libelleType'))
+    message = 'Type de ski ajouté - libellé : ' + str(request.form.get('libelle_type'))
     flash(message, 'success')
     return redirect('/type-ski/show')
 
@@ -77,7 +77,7 @@ def delete_type_ski():
         '''
         SELECT *
         FROM skis
-        WHERE typeSki_id = %s
+        WHERE type_ski_id = %s
         ''', (id_type_ski,)
     )
     skis = cursor.fetchall()
@@ -90,7 +90,7 @@ def delete_type_ski():
             ''', (id_type_ski,)
         )
         type_ski = cursor.fetchone()
-        return render_template('type_ski/delete_type_ski.html', skis=skis, typeSki=type_ski)
+        return render_template('type_ski/delete_type_ski.html', skis=skis, type_ski=type_ski)
     else:
         cursor.execute(
             '''
@@ -118,7 +118,7 @@ def edit_type_ski():
         ''', (id_type_ski,),
     )
     type_ski = cursor.fetchone()
-    return render_template('type_ski/edit_type_ski.html', typeSki=type_ski)
+    return render_template('type_ski/edit_type_ski.html', type_ski=type_ski)
 
 
 @app.route("/type-ski/edit", methods=["POST"])
@@ -128,14 +128,14 @@ def valid_edit_type_ski():
     cursor.execute(
         '''
         UPDATE type_ski
-        SET libelleType = %s
+        SET libelle_type = %s
         WHERE id = %s
-        ''', (request.form.get('libelleType'), id_type_ski),
+        ''', (request.form.get('libelle_type'), id_type_ski),
     )
     get_db().commit()
     message = (
         'Type de ski modifié - libellé : ' + str(
-        request.form.get('libelleType'),
+        request.form.get('libelle_type'),
     ) + ' (id : ' + str(
         id_type_ski,
     ) + ')'
@@ -149,10 +149,10 @@ def show_ski():
     cursor = get_db().cursor()
     cursor.execute(
         '''
-        SELECT s.*, ts.libelleType
+        SELECT s.*, ts.libelle_type
         FROM skis s
-        LEFT JOIN type_ski ts ON ts.id = s.typeSki_id
-        ORDER BY s.modeleSki
+        LEFT JOIN type_ski ts ON ts.id = s.type_ski_id
+        ORDER BY s.modele_ski
         ''',
     )
     skis = cursor.fetchall()
@@ -166,27 +166,27 @@ def add_ski():
         '''
         SELECT *
         FROM type_ski
-        ORDER BY libelleType
+        ORDER BY libelle_type
         ''',
     )
     types_ski = cursor.fetchall()
-    return render_template('ski/add_ski.html', typesSki=types_ski)
+    return render_template('ski/add_ski.html', types_ski=types_ski)
 
 
 @app.route("/ski/add", methods=["POST"])
 def valid_add_ski():
     cursor = get_db().cursor()
-    model_ski = request.form.get('modeleSki')
-    date_achat = request.form.get('dateAchat')
+    model_ski = request.form.get('modele_ski')
+    date_achat = request.form.get('date_achat')
     etat = request.form.get('etat')
-    prix_achat = request.form.get('prixAchat')
-    prix_location = request.form.get('prixLocation')
+    prix_achat = request.form.get('prix_achat')
+    prix_location = request.form.get('prix_location')
     taille = request.form.get('taille')
-    type_ski = request.form.getlist('typeSki_id')
+    type_ski = request.form.getlist('type_ski_id')
     image_ski = request.form.get('imageSki')
     cursor.execute(
         '''
-        INSERT INTO skis (modeleSki, dateAchat, etat, prixAchat, prixLocation, taille, typeSki_id, imageSki) 
+        INSERT INTO skis (modele_ski, date_achat, etat, prix_achat, prix_location, taille, type_ski_id, image_ski) 
         VALUES (%s,%s,%s,%s,%s,%s,%s,%s);
         ''',
         (
@@ -203,15 +203,15 @@ def valid_add_ski():
     get_db().commit()
     message = (
         'Modèle de ski ajouté - modèle : ' + str(
-        request.form.get('modeleSki'),
+        request.form.get('modele_ski'),
     ) + ' , type de ski : ' + str(
-        request.form.get('typeSki_id'),
+        request.form.get('type_ski_id'),
     ) + ' , date d\'achat : ' + str(
-        request.form.get('dateAchat'),
+        request.form.get('date_achat'),
     ) + ' , état : ' + str(request.form.get('etat')) + ' , prix d\'achat : ' + str(
-        request.form.get('prixAchat'),
+        request.form.get('prix_achat'),
     ) + ' , prix de location : ' + str(
-        request.form.get('prixLocation'),
+        request.form.get('prix_location'),
     ) + ' , taille : ' + str(request.form.get('taille')) + ' , image : ' + str(
         request.form.get('imageSki'),
     )
@@ -257,52 +257,52 @@ def edit_ski():
         '''
         SELECT *
         FROM type_ski
-        ORDER BY libelleType
+        ORDER BY libelle_type
         ''',
     )
     types_ski = cursor.fetchall()
-    return render_template('ski/edit_ski.html', ski=ski, typesSki=types_ski)
+    return render_template('ski/edit_ski.html', ski=ski, types_ski=types_ski)
 
 
 @app.route("/ski/edit", methods=["POST"])
 def valid_edit_ski():
     id_ski = request.form.get('id', type=int)
     cursor = get_db().cursor()
-    model_ski = request.form.get('modeleSki')
-    date_achat = request.form.get('dateAchat')
+    model_ski = request.form.get('modele_ski')
+    date_achat = request.form.get('date_achat')
     etat = request.form.get('etat')
-    prix_achat = request.form.get('prixAchat')
-    prix_location = request.form.get('prixLocation')
+    prix_achat = request.form.get('prix_achat')
+    prix_location = request.form.get('prix_location')
     taille = request.form.get('taille')
-    type_ski = request.form.getlist('typeSki_id')
+    type_ski = request.form.getlist('type_ski_id')
     image_ski = request.form.get('imageSki')
     cursor.execute(
         '''
         UPDATE skis 
         SET 
-            modeleSki = %s,
-            dateAchat = %s,
+            modele_ski = %s,
+            date_achat = %s,
             etat = %s,
-            prixAchat = %s,
-            prixLocation = %s,
+            prix_achat = %s,
+            prix_location = %s,
             taille = %s,
-            typeSki_id = %s,
-            imageSki = %s
+            type_ski_id = %s,
+            image_ski = %s
         WHERE id = %s
         ''', (model_ski, date_achat, etat, prix_achat, prix_location, taille, type_ski, image_ski, id_ski),
     )
     get_db().commit()
     message = (
         'Modèle de ski modifié - modèle : ' + str(
-        request.form.get('modeleSki'),
+        request.form.get('modele_ski'),
     ) + ' , type de ski : ' + str(
-        request.form.get('typeSki_id'),
+        request.form.get('type_ski_id'),
     ) + ' , date d\'achat : ' + str(
-        request.form.get('dateAchat'),
+        request.form.get('date_achat'),
     ) + ' , état : ' + str(request.form.get('etat')) + ' , prix d\'achat : ' + str(
-        request.form.get('prixAchat'),
+        request.form.get('prix_achat'),
     ) + ' , prix de location : ' + str(
-        request.form.get('prixLocation'),
+        request.form.get('prix_location'),
     ) + ' , taille : ' + str(request.form.get('taille')) + ' , image : ' + str(
         request.form.get('imageSki'),
     ) + ' (id : ' + str(request.form.get('id')) + ')'
@@ -318,7 +318,7 @@ def filtre_ski():
         '''
         SELECT *
         FROM skis
-        ORDER BY skis.modeleSki;
+        ORDER BY skis.modele_ski;
         '''
     )
     skis = cursor.fetchall()
@@ -326,14 +326,14 @@ def filtre_ski():
         '''
         SELECT *
         FROM type_ski
-        ORDER BY libelleType;
+        ORDER BY libelle_type;
         '''
     )
     types_ski = cursor.fetchall()
     return render_template(
         'ski/front_ski_filtre_show.html',
         skis=skis,
-        typesSki=types_ski,
+        types_ski=types_ski,
     )
 
 
@@ -381,7 +381,7 @@ def etat_ski():
     cursor = get_db().cursor()
     cursor.execute(
         '''
-        SELECT COUNT(*) nombre_skis, SUM(prixAchat) AS prix_achat_total
+        SELECT COUNT(*) nombre_skis, SUM(prix_achat) AS prix_achat_total
         FROM skis
         '''
     )
@@ -389,11 +389,11 @@ def etat_ski():
     print(stock)
     cursor.execute(
         '''
-        SELECT type_ski.id, libelleType, SUM(prixAchat) cout_stock, SUM(prixLocation) cout_stock_location, COUNT(*) nombre_skis 
+        SELECT type_ski.id, libelle_type, SUM(prix_achat) cout_stock, SUM(prix_location) cout_stock_location, COUNT(*) nombre_skis 
         FROM type_ski
-        LEFT JOIN skis ON skis.typeSki_id = type_ski.id
-        GROUP BY  type_ski.id, libelleType
-        ORDER BY libelleType;
+        LEFT JOIN skis ON skis.type_ski_id = type_ski.id
+        GROUP BY  type_ski.id, libelle_type
+        ORDER BY libelle_type;
         '''
     )
     types_ski = cursor.fetchall()
@@ -401,5 +401,5 @@ def etat_ski():
     return render_template(
         'ski/etat.html',
         stock=stock,
-        typesSki=types_ski,
+        types_ski=types_ski,
     )

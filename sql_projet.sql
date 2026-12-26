@@ -14,22 +14,22 @@ DROP TABLE IF EXISTS type_ski;
 CREATE TABLE type_ski
 (
     id          INT AUTO_INCREMENT PRIMARY KEY,
-    libelleType VARCHAR(255)
+    libelle_type VARCHAR(255)
 );
 
 CREATE TABLE skis
 (
     id           INT AUTO_INCREMENT PRIMARY KEY,
-    modeleSki    VARCHAR(255),
-    dateAchat    DATE,
+    modele_ski    VARCHAR(255),
+    date_achat    DATE,
     etat         VARCHAR(255),
-    prixAchat    INT,
-    prixLocation INT,
+    prix_achat    INT,
+    prix_location INT,
     taille       INT,
-    typeSki_id   INT,
-    imageSki     VARCHAR(255),
+    type_ski_id   INT,
+    image_ski     VARCHAR(255),
     CONSTRAINT fk_ski_type_ski
-        FOREIGN KEY (typeSki_id) REFERENCES type_ski (id)
+        FOREIGN KEY (type_ski_id) REFERENCES type_ski (id)
 );
 
 
@@ -37,7 +37,7 @@ CREATE TABLE skis
 -- Insert data in both tables
 -- --------------------------
 
-INSERT INTO type_ski (libelleType)
+INSERT INTO type_ski (libelle_type)
 VALUES ('Mini-ski'),
        ('Ski de fond'),
        ('Ski de piste'),
@@ -45,7 +45,7 @@ VALUES ('Mini-ski'),
        ('Freestyle'),
        ('Freeride');
 
-INSERT INTO skis (modeleSki, dateAchat, etat, prixAchat, prixLocation, taille, typeSki_id, imageSki)
+INSERT INTO skis (modele_ski, date_achat, etat, prix_achat, prix_location, taille, type_ski_id, image_ski)
 VALUES ('Wedze 500', '2019-05-20', 'Très Bon', 240, 50, 172, 5, 'wedze_500.jpg'),
        ('Wedze 500 Slash 100', '2020-09-13', 'Neuf', 360, 75, 184, 6, 'wedze_500_slash_100.jpg'),
        ('Inovix XC S 500', '2019-11-19', 'Assez Bon', 155, 30, 205, 2, 'inovix_xc_s_500.jpg'),
@@ -72,7 +72,7 @@ ALTER TABLE skis
 -- ------------------------------------------------
 
 ALTER TABLE skis
-    ADD CONSTRAINT fk_ski_type_ski FOREIGN KEY (typeSki_id) REFERENCES type_ski (id);
+    ADD CONSTRAINT fk_ski_type_ski FOREIGN KEY (type_ski_id) REFERENCES type_ski (id);
 
 
 -- ----------------------------------
@@ -80,14 +80,14 @@ ALTER TABLE skis
 -- ----------------------------------
 
 SELECT type_ski.id,
-       libelleType,
-       SUM(prixAchat)    cout_stock,
-       SUM(prixLocation) cout_stock_location,
+       libelle_type,
+       SUM(prix_achat)    cout_stock,
+       SUM(prix_location) cout_stock_location,
        COUNT(*)          nombre_skis
 FROM type_ski
-         LEFT JOIN skis ON skis.typeSki_id = type_ski.id
-GROUP BY type_ski.id, libelleType
-ORDER BY libelleType;
+         LEFT JOIN skis ON skis.type_ski_id = type_ski.id
+GROUP BY type_ski.id, libelle_type
+ORDER BY libelle_type;
 
 
 -- ----------------

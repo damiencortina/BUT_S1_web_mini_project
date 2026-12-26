@@ -9,35 +9,35 @@
 {% block body %}
 <form action="/ski/add" method="post">
   <div class="mb-3">
-    <label for="modeleSki" class="form-label">Modèle</label>
-    <input required type="text" class="form-control" id="modeleSki" name="modeleSki" placeholder="Saisir le modèle">
+    <label for="modele_ski" class="form-label">Modèle</label>
+    <input required type="text" class="form-control" id="modele_ski" name="modele_ski" placeholder="Saisir le modèle">
   </div>
   <div class="mb-3">
-    <label for="dateAchat" class="form-label">Date achat</label>
-    <input type="date" class="form-control" id="dateAchat" name="dateAchat">
+    <label for="date_achat" class="form-label">Date achat</label>
+    <input type="date" class="form-control" id="date_achat" name="date_achat">
   </div>
   <div class="mb-3">
     <label for="etat" class="form-label">Etat</label>
     <input type="text" class="form-control" id="etat" name="etat" placeholder="Saisir l'état">
   </div>
   <div class="mb-3">
-    <label for="prixAchat" class="form-label">Prix d'achat(€)</label>
-    <input type="number" class="form-control" id="prixAchat" name="prixAchat" placeholder="Saisir le prix d'achat">
+    <label for="prix_achat" class="form-label">Prix d'achat(€)</label>
+    <input type="number" class="form-control" id="prix_achat" name="prix_achat" placeholder="Saisir le prix d'achat">
   </div>
   <div class="mb-3">
-    <label for="prixLocation" class="form-label">Prix location(€)</label>
-    <input type="number" class="form-control" id="prixLocation" name="prixLocation" placeholder="Saisir le prix de location">
+    <label for="prix_location" class="form-label">Prix location(€)</label>
+    <input type="number" class="form-control" id="prix_location" name="prix_location" placeholder="Saisir le prix de location">
   </div>
   <div class="mb-3">
     <label for="taille" class="form-label">Taille(cm)</label>
     <input type="number" class="form-control" id="taille" name="taille" placeholder="Saisir la taille">
   </div>
   <div class="mb-3">
-    <label for="typeSki_id" class="form-label">Type de ski</label>
-    <select required class="form-select" id="typeSki_id" name="typeSki_id">
+    <label for="type_ski_id" class="form-label">Type de ski</label>
+    <select required class="form-select" id="type_ski_id" name="type_ski_id">
       <option value="">Sélectionner le type de ski</option>
-      {% for typeSki in typesSki %}
-      <option value="{{typeSki.id}}">{{typeSki.libelleType}}</option>
+      {% for type_ski in types_ski %}
+      <option value="{{type_ski.id}}">{{type_ski.libelle_type}}</option>
       {% endfor %}
     </select>
   </div>

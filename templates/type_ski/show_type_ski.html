@@ -18,14 +18,14 @@
         </tr>
     </thead>
     <tbody>
-        {% for typeSki in typeSki %}
+        {% for type_ski in type_ski %}
         <tr>
-            <td>{{typeSki.libelleType}}</td>
-            <td>{{typeSki.id}}</td>
-            <td class="text-center text-danger">{{typeSki.nombre_skis}}</td>
+            <td>{{type_ski.libelle_type}}</td>
+            <td>{{type_ski.id}}</td>
+            <td class="text-center text-danger">{{type_ski.nombre_skis}}</td>
             <td class="text-end">
-                <a class="btn btn-outline-primary" href="/type-ski/edit?id={{typeSki.id}}" role="button">Modifier</a>
-                <a class="btn btn-outline-danger" href="/type-ski/delete?id={{typeSki.id}}" role="button">Supprimer</a>
+                <a class="btn btn-outline-primary" href="/type-ski/edit?id={{type_ski.id}}" role="button">Modifier</a>
+                <a class="btn btn-outline-danger" href="/type-ski/delete?id={{type_ski.id}}" role="button">Supprimer</a>
             </td>
         </tr>
         {% endfor %}
