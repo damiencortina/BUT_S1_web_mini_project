@@ -63,22 +63,48 @@ def valid_add_type_ski():
     return redirect('/type-ski/show')
 
 
+# Si le type contient des skis
+#   Afficher un template permettant de suprimmer des skis
+#   Au clic sur le bouton supprimer d'un ski
+#
+# Sinon
+#   Supprimer le type
+#   Rediriger vers le show
 @app.route("/type-ski/delete", methods=["GET"])
 def delete_type_ski():
     id_type_ski = request.args.get('id', type=int)
     cursor = get_db().cursor()
     cursor.execute(
         '''
-        DELETE
-        FROM type_ski
-        WHERE id = %s
-        ''',
-        (id_type_ski,),
+        SELECT *
+        FROM ski
+        WHERE typeSki_id = %s
+        ''', (id_type_ski,)
     )
-    get_db().commit()
-    message = 'Suppression d\'un type de ski (id : ' + str(id_type_ski) + ')'
-    flash(message, 'danger')
-    return redirect('/type-ski/show')
+    skis = cursor.fetchall()
+    if(skis.count() > 0):
+        cursor.execute(
+            '''
+            SELECT *
+            FROM type_ski
+            WHERE id = %s
+            ''', (id_type_ski,)
+        )
+        type_ski = cursor.fetchone()
+        return render_template('type_ski/delete_type_ski.html', skis=skis, typeSki=type_ski)
+    else:
+        cursor.execute(
+            '''
+            DELETE
+            FROM type_ski
+            WHERE id = %s
+         ''',
+        (id_type_ski,)
+        )
+        get_db().commit()
+        message = 'Suppression d\'un type de ski (id : ' + str(id_type_ski) + ')'
+        flash(message, 'danger')
+        return redirect('/type-ski/show')
 
 
 @app.route("/type-ski/edit", methods=["GET"])
@@ -198,6 +224,7 @@ def valid_add_ski():
 @app.route("/ski/delete", methods=["GET"])
 def delete_ski():
     id_ski = request.args.get('id', type=int)
+    id_type_ski = request.args.get('type_ski', type=int)
     cursor = get_db().cursor()
     cursor.execute(
         '''
@@ -209,7 +236,10 @@ def delete_ski():
     get_db().commit()
     message = 'Suppression d\'un modèle de ski (id : ' + str(id_ski) + ')'
     flash(message, 'danger')
-    return redirect('/ski/show')
+    if(id_type_ski):
+        return redirect(f"/type-ski/delete?id={id_type_ski}")
+    else:
+        return redirect('/ski/show')
 
 
 @app.route("/ski/edit", methods=["GET"])
