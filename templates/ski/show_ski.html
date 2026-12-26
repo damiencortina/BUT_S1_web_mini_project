@@ -11,8 +11,8 @@
 <table class="table table-sm align-middle">
     <thead>
         <tr>
-            <th scope="col">#</th>
             <th scope="col">Modèle</th>
+            <th class="text-center" scope="col">#</th>
             <th class="text-center" scope="col">Date d'achat</th>
             <th class="text-center" scope="col">Etat</th>
             <th class="text-center" scope="col">Prix d'achat</th>
@@ -26,8 +26,8 @@
     <tbody>
         {% for ski in skis %}
         <tr>
-            <th scope="row">{{ski.id}}</th>
             <td>{{ski.modele_ski}}</td>
+            <td class="text-center">{{ski.id}}</td>
             <td class="text-center">{{ski.date_achat}}</td>
             <td class="text-center">{{ski.etat}}</td>
             <td class="text-center">{{ski.prix_achat}}€</td>
