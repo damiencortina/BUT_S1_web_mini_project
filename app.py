@@ -318,7 +318,7 @@ def filtre_ski():
         '''
         SELECT *
         FROM skis
-        ORDER BY s.modeleSki;
+        ORDER BY skis.modeleSki;
         '''
     )
     skis = cursor.fetchall()
@@ -375,3 +375,31 @@ def filtre_article_valid():
             message += ' id : ' + case + '  '
         flash(message, 'success')
     return redirect('/ski/filtre')
+
+@app.route('/ski/etat', methods=['GET'])
+def etat_ski():
+    cursor = get_db().cursor()
+    cursor.execute(
+        '''
+        SELECT COUNT(*) nombre_skis, SUM(prixAchat) AS prix_achat_total
+        FROM skis
+        '''
+    )
+    stock = cursor.fetchone()
+    print(stock)
+    cursor.execute(
+        '''
+        SELECT type_ski.id, libelleType, SUM(prixAchat) cout_stock, SUM(prixLocation) cout_stock_location, COUNT(*) nombre_skis 
+        FROM type_ski
+        LEFT JOIN skis ON skis.typeSki_id = type_ski.id
+        GROUP BY  type_ski.id, libelleType
+        ORDER BY libelleType;
+        '''
+    )
+    types_ski = cursor.fetchall()
+    print(stock)
+    return render_template(
+        'ski/etat.html',
+        stock=stock,
+        typesSki=types_ski,
+    )

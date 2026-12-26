@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+
+{% block header %}
+<div class="px-4 py-5 my-5 text-center">
+    <h1 class="display-5 fw-bold">Coût du Stock</h1>
+</div>
+{% endblock header %}
+
+{% block body %}
+<h2>Coût du Stock : <span class="text-danger">{{stock.prix_achat_total}}€</span></h2>
+<h2>Nombre de Skis : <span class="text-danger">{{stock.nombre_skis}}</span></h2>
+<table class="table align-middle">
+    <thead>
+    <tr>
+        <th scope="col">Libellé</th>
+        <th scope="col">#</th>
+        <th class="text-center" scope="col">Nombre de skis</th>
+        <th class="text-center" scope="col">Coût du Stock</th>
+        <th class="text-center" scope="col">Coût du Stock (Location)</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for typeSki in typesSki %}
+    <tr>
+        <td>{{typeSki.libelleType}}</td>
+        <td>{{typeSki.id}}</td>
+        <td class="text-center text-danger">{{typeSki.nombre_skis}}</td>
+        <td class="text-center text-danger">{{typeSki.cout_stock}}€</td>
+        <td class="text-center text-danger">{{typeSki.cout_stock_location}}€</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock body %}
