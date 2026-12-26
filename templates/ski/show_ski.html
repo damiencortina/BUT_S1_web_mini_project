@@ -33,7 +33,7 @@
             <td class="text-center">{{ski.prixAchat}}€</td>
             <td class="text-center">{{ski.prixLocation}}€</td>
             <td class="text-center">{{ski.taille}}cm</td>
-            <td class="text-center text-danger">{{ski.typeSki_id}}</td>
+            <td class="text-center"><span class="text-danger">{{ ski.libelleType }}</span> ({{ski.typeSki_id}})</td>
             <td><img alt="{{ski.imageSki}}" src="{{ url_for('static', filename='images/'~ski.imageSki) }}"></td>
             <td class="text-end">
                 <a class="btn btn-outline-primary" href="/ski/edit?id={{ski.id}}" role="button">Modifier</a>

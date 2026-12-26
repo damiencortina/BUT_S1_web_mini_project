@@ -124,8 +124,10 @@ def show_ski():
     cursor = get_db().cursor()
     cursor.execute(
         '''
-        SELECT *
-        FROM skis
+        SELECT s.*, ts.libelleType
+        FROM skis s
+        LEFT JOIN type_ski ts ON ts.id = s.typeSki_id
+        ORDER BY s.modeleSki
         ''',
     )
     skis = cursor.fetchall()
@@ -139,6 +141,7 @@ def add_ski():
         '''
         SELECT *
         FROM type_ski
+        ORDER BY libelleType
         ''',
     )
     types_ski = cursor.fetchall()
@@ -225,6 +228,7 @@ def edit_ski():
         '''
         SELECT *
         FROM type_ski
+        ORDER BY libelleType
         ''',
     )
     types_ski = cursor.fetchall()
@@ -283,13 +287,17 @@ def filtre_ski():
     cursor = get_db().cursor()
     cursor.execute(
         '''
-        SELECT * FROM skis;
+        SELECT *
+        FROM skis
+        ORDER BY s.modeleSki;
         '''
     )
     skis = cursor.fetchall()
     cursor.execute(
         '''
-        SELECT * FROM type_ski;
+        SELECT *
+        FROM type_ski
+        ORDER BY libelleType;
         '''
     )
     types_ski = cursor.fetchall()
