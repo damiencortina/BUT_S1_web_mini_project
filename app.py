@@ -30,16 +30,15 @@ def show_type_ski():
     cursor = get_db().cursor()
     cursor.execute(
         '''
-        SELECT type_ski.libelleType, type_ski.id, COUNT(libelleType) AS nombre_skis
+        SELECT type_ski.libelleType, type_ski.id, COUNT(skis.id) AS nombre_skis
         FROM type_ski
         LEFT JOIN skis ON skis.typeSki_id = type_ski.id
         GROUP BY type_ski.libelleType, type_ski.id
         ORDER BY type_ski.libelleType;
         ''',
     )
-    typeSki = cursor.fetchall()
-    print(typeSki)
-    return render_template('type_ski/show_type_ski.html', typeSki=typeSki)
+    type_ski = cursor.fetchall()
+    return render_template('type_ski/show_type_ski.html', typeSki=type_ski)
 
 
 @app.route("/type-ski/add", methods=["GET"])
@@ -77,12 +76,12 @@ def delete_type_ski():
     cursor.execute(
         '''
         SELECT *
-        FROM ski
+        FROM skis
         WHERE typeSki_id = %s
         ''', (id_type_ski,)
     )
     skis = cursor.fetchall()
-    if(skis.count() > 0):
+    if len(skis) > 0:
         cursor.execute(
             '''
             SELECT *

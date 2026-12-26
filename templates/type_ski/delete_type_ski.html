@@ -2,18 +2,35 @@
 
 {% block header %}
 <div class="px-4 py-5 my-5 text-center">
-    <h1 class="display-5">Modifier le Type : <strong>{{typeSki.libelleType}}</strong></h1>
+    <h1 class="display-5">Supprimer le Type : <strong>{{typeSki.libelleType}}</strong></h1>
 </div>
 {% endblock header %}
 
 {% block body %}
-<form action="/type-ski/edit" method="post">
-    <input type="hidden" name="id" value="{{typeSki.id}}">
-    <div class="mb-3">
-        <label for="libelleType" class="form-label">Libellé du type de ski</label>
-        <input required type="text" class="form-control" id="libelleType" name="libelleType" placeholder="Saisir le libellé du type de ski"
-               value="{{typeSki.libelleType}}">
-    </div>
-    <button type="submit" class="btn btn-primary">Valider</button>
-</form>
+<p>Suppression du type de ski impossible</p>
+
+<p>Il y a {{skis|length}} modèles de skis à supprimer</p>
+
+    <table class="table table-sm align-middle">
+    <thead>
+        <tr>
+            <th scope="col">Modèle</th>
+            <th class="text-center" scope="col">Date d'achat</th>
+            <th class="text-end" scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ski in skis %}
+        <tr>
+            <td>{{ski.modeleSki}}</td>
+            <td class="text-center">{{ski.dateAchat}}</td>
+            <td class="text-end">
+                <a class="btn btn-outline-danger" href="/ski/delete?id={{ski.id}}&type_ski={{typeSki.id}}" role="button">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/type-ski/show" class="btn btn-secondary">Retour</a>
 {% endblock body %}
