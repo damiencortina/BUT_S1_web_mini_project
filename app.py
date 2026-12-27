@@ -1,5 +1,6 @@
 from flask import Flask, flash, render_template, redirect, request, g, session
 import sqlite3
+from pathlib import Path
 app = Flask(__name__)
 app.secret_key = '0teEr9wWrpqUm@eV'
 
@@ -15,7 +16,7 @@ app.secret_key = '0teEr9wWrpqUm@eV'
 #         )
 #     return g.db
 
-DB = "database.db"
+DB = Path(__file__).resolve().parent / "database.db"
 def get_db():
     if "db" not in g:
         g.db = sqlite3.connect(DB)
@@ -414,7 +415,7 @@ def etat_ski():
     )
     types_ski = cursor.fetchall()
     return render_template(
-        'ski/etat.html',
+        'ski/etat_ski.html',
         stock=stock,
         types_ski=types_ski,
     )
