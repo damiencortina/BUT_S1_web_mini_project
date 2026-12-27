@@ -4,18 +4,6 @@ from pathlib import Path
 app = Flask(__name__)
 app.secret_key = '0teEr9wWrpqUm@eV'
 
-# def get_db():
-#     if 'db' not in g:
-#         g.db = connect(
-#             host="skidb",
-#             user="skis",
-#             password="type_ski",
-#             database="skis",
-#             charset='utf8mb4',
-#             cursorclass=cursors.DictCursor,
-#         )
-#     return g.db
-
 DB = Path(__file__).resolve().parent / "database.db"
 def get_db():
     if "db" not in g:
