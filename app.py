@@ -1,25 +1,26 @@
-from gc import get_debug
-from itertools import count
-
 from flask import Flask, flash, render_template, redirect, request, g, session
-from pymysql import cursors, connect
-
+import sqlite3
 app = Flask(__name__)
 app.secret_key = '0teEr9wWrpqUm@eV'
 
+# def get_db():
+#     if 'db' not in g:
+#         g.db = connect(
+#             host="skidb",
+#             user="skis",
+#             password="type_ski",
+#             database="skis",
+#             charset='utf8mb4',
+#             cursorclass=cursors.DictCursor,
+#         )
+#     return g.db
 
+DB = "database.db"
 def get_db():
-    if 'db' not in g:
-        g.db = connect(
-            host="skidb",
-            user="skis",
-            password="type_ski",
-            database="skis",
-            charset='utf8mb4',
-            cursorclass=cursors.DictCursor,
-        )
+    if "db" not in g:
+        g.db = sqlite3.connect(DB)
+        g.db.row_factory = sqlite3.Row
     return g.db
-
 
 @app.route("/", methods=["GET"])
 def show_layout():
@@ -53,7 +54,7 @@ def valid_add_type_ski():
     cursor.execute(
         '''
         INSERT INTO type_ski(libelle_type)
-        VALUES (%s)
+        VALUES (?)
         ''',
         (request.form.get('libelle_type'),),
     )
@@ -62,14 +63,6 @@ def valid_add_type_ski():
     flash(message, 'success')
     return redirect('/type-ski/show')
 
-
-# Si le type contient des skis
-#   Afficher un template permettant de suprimmer des skis
-#   Au clic sur le bouton supprimer d'un ski
-#
-# Sinon
-#   Supprimer le type
-#   Rediriger vers le show
 @app.route("/type-ski/delete", methods=["GET"])
 def delete_type_ski():
     id_type_ski = request.args.get('id', type=int)
@@ -78,7 +71,7 @@ def delete_type_ski():
         '''
         SELECT *
         FROM skis
-        WHERE type_ski_id = %s
+        WHERE type_ski_id = ?
         ''', (id_type_ski,)
     )
     skis = cursor.fetchall()
@@ -87,7 +80,7 @@ def delete_type_ski():
             '''
             SELECT *
             FROM type_ski
-            WHERE id = %s
+            WHERE id = ?
             ''', (id_type_ski,)
         )
         type_ski = cursor.fetchone()
@@ -97,7 +90,7 @@ def delete_type_ski():
             '''
             DELETE
             FROM type_ski
-            WHERE id = %s
+            WHERE id = ?
          ''',
         (id_type_ski,)
         )
@@ -115,7 +108,7 @@ def edit_type_ski():
         '''
         SELECT *
         FROM type_ski
-        WHERE id = %s
+        WHERE id = ?
         ''', (id_type_ski,),
     )
     type_ski = cursor.fetchone()
@@ -129,8 +122,8 @@ def valid_edit_type_ski():
     cursor.execute(
         '''
         UPDATE type_ski
-        SET libelle_type = %s
-        WHERE id = %s
+        SET libelle_type = ?
+        WHERE id = ?
         ''', (request.form.get('libelle_type'), id_type_ski),
     )
     get_db().commit()
@@ -188,7 +181,7 @@ def valid_add_ski():
     cursor.execute(
         '''
         INSERT INTO skis (modele_ski, date_achat, etat, prix_achat, prix_location, taille, type_ski_id, image_ski) 
-        VALUES (%s,%s,%s,%s,%s,%s,%s,%s);
+        VALUES (?,?,?,?,?,?,?,?);
         ''',
         (
             model_ski,
@@ -230,7 +223,7 @@ def delete_ski():
         '''
         DELETE
         FROM skis
-        WHERE id = %s
+        WHERE id = ?
         ''', (id_ski,),
     )
     get_db().commit()
@@ -250,7 +243,7 @@ def edit_ski():
         '''
         SELECT *
         FROM skis
-        WHERE id = %s
+        WHERE id = ?
         ''', (id_ski,),
     )
     ski = cursor.fetchone()
@@ -281,15 +274,15 @@ def valid_edit_ski():
         '''
         UPDATE skis 
         SET 
-            modele_ski = %s,
-            date_achat = %s,
-            etat = %s,
-            prix_achat = %s,
-            prix_location = %s,
-            taille = %s,
-            type_ski_id = %s,
-            image_ski = %s
-        WHERE id = %s
+            modele_ski = ?,
+            date_achat = ?,
+            etat = ?,
+            prix_achat = ?,
+            prix_location = ?,
+            taille = ?,
+            type_ski_id = ?,
+            image_ski = ?
+        WHERE id = ?
         ''', (model_ski, date_achat, etat, prix_achat, prix_location, taille, type_ski, image_ski, id_ski),
     )
     get_db().commit()
@@ -317,21 +310,21 @@ def filtre_ski():
     conditions = []
     params = []
     if 'filter_word' in session:
-        conditions.append("modele_ski LIKE %s")
+        conditions.append("modele_ski LIKE ?")
         params.append(f"%{session['filter_word']}%")
     if 'min_price' in session:
-        conditions.append("prix_achat >= %s")
+        conditions.append("prix_achat >= ?")
         params.append(session['min_price'])
     if 'max_price' in session:
-        conditions.append("prix_achat <= %s")
+        conditions.append("prix_achat <= ?")
         params.append(session['max_price'])
     if 'filter_types' in session:
         filter_type_sql = 'type_ski_id IN ('
         filter_size = len(session['filter_types'])
         for i in range(filter_size-1):
-            filter_type_sql+='%s ,'
+            filter_type_sql+='? ,'
             params.append(session['filter_types'][i])
-        filter_type_sql += '%s'
+        filter_type_sql += '?'
         params.append(session['filter_types'][filter_size-1])
         filter_type_sql+=')'
         conditions.append(filter_type_sql)

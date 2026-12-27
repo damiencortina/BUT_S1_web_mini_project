@@ -13,21 +13,21 @@ DROP TABLE IF EXISTS type_ski;
 
 CREATE TABLE type_ski
 (
-    id          INT AUTO_INCREMENT PRIMARY KEY,
-    libelle_type VARCHAR(255)
+    id          INTEGER PRIMARY KEY,
+    libelle_type TEXT
 );
 
 CREATE TABLE skis
 (
-    id           INT AUTO_INCREMENT PRIMARY KEY,
-    modele_ski    VARCHAR(255),
+    id           INTEGER PRIMARY KEY,
+    modele_ski    TEXT,
     date_achat    DATE,
-    etat         VARCHAR(255),
-    prix_achat    INT,
-    prix_location INT,
-    taille       INT,
-    type_ski_id   INT,
-    image_ski     VARCHAR(255),
+    etat         TEXT,
+    prix_achat    INTEGER,
+    prix_location INTEGER,
+    taille       INTEGER,
+    type_ski_id   INTEGER,
+    image_ski     TEXT,
     CONSTRAINT fk_ski_type_ski
         FOREIGN KEY (type_ski_id) REFERENCES type_ski (id)
 );
