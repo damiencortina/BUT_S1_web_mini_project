@@ -2,7 +2,7 @@
 
 {% block header %}
 <div class="px-4 py-5 my-5 text-center">
-    <h1 class="display-5 fw-bold">Filtrer les XXX modèles de skis disponibles</h1>
+    <h1 class="display-5 fw-bold">Filtrer les modèles de skis disponibles</h1>
 </div>
 {% endblock header %}
 
@@ -13,14 +13,17 @@
             <p class="fw-bold mb-3">Rechercher un modèle :</p>
             <div>
                 <label for="filter_word" class="form-label">Skis dont le nom contient</label>
-                <input type="text" class="form-control" id="filter_word" name="filter_word">
+                <input type="text" class="form-control" id="filter_word" name="filter_word"
+                       value="{% if session['filter_word'] is defined %}{{session['filter_word']}}{%endif%}">
             </div>
         </div>
         <div class="col">
             <p class="fw-bold mb-3">Rechercher par type :</p>
             {% for type_ski in types_ski %}
             <div class="form-check">
-                <input class="form-check-input" type="checkbox" value="{{type_ski.id}}" id="filter_on_type_{{type_ski.id}}">
+                <input class="form-check-input" type="checkbox" value="{{type_ski.id}}" name="filter_types"
+                       id="filter_on_type_{{type_ski.id}}" {% if session['filter_types'] and type_ski.id|string in
+                session['filter_types'] %} checked {% endif %}>
                 <label class="form-check-label" for="filter_on_type_{{type_ski.id}}">
                     {{type_ski.libelle_type}}
                 </label>
@@ -31,15 +34,18 @@
             <p class="fw-bold mb-3">Prix d'achat compris entre :</p>
             <div class="mb-3">
                 <label for="min_price" class="form-label">Minimum</label>
-                <input type="text" class="form-control" id="min_price" name="min_price">
+                <input type="text" class="form-control" id="min_price" name="min_price"
+                       value="{% if session['min_price'] is defined %}{{session['min_price']}}{%endif%}">
             </div>
             <div class="mb-3">
                 <label for="max_price" class="form-label">Maximum</label>
-                <input type="text" class="form-control" id="max_price" name="max_price">
+                <input type="text" class="form-control" id="max_price" name="max_price"
+                       value="{% if session['max_price'] is defined %}{{session['max_price']}}{%endif%}">
             </div>
         </div>
     </div>
     <button type="submit" class="btn btn-primary">Rechercher</button>
+    <a href="/ski/filtre/suppr" class="btn btn-secondary">Supprimer le filtre</a>
 </form>
 <div class="row align-items-start">
     {% for ski in skis %}
@@ -57,7 +63,7 @@
                 <li class="list-group-item">Prix d'achat : <strong>{{ski.prix_achat}}€</strong></li>
                 <li class="list-group-item">Prix de location : <strong>{{ski.prix_location}}€</strong></li>
                 <li class="list-group-item">Taille : <strong>{{ski.taille}}cm</strong></li>
-                <li class="list-group-item">Type : <strong>{{ski.type_ski_id}}</strong></li>
+                <li class="list-group-item">Type : {{ski.libelle_type}} (<strong>{{ski.type_ski_id}}</strong>)</li>
             </ul>
         </div>
     </div>

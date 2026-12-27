@@ -1,4 +1,5 @@
 from gc import get_debug
+from itertools import count
 
 from flask import Flask, flash, render_template, redirect, request, g, session
 from pymysql import cursors, connect
@@ -313,14 +314,38 @@ def valid_edit_ski():
 
 @app.route("/ski/filtre", methods=["GET"])
 def filtre_ski():
+    conditions = []
+    params = []
+    if 'filter_word' in session:
+        conditions.append("modele_ski LIKE %s")
+        params.append(f"%{session['filter_word']}%")
+    if 'min_price' in session:
+        conditions.append("prix_achat >= %s")
+        params.append(session['min_price'])
+    if 'max_price' in session:
+        conditions.append("prix_achat <= %s")
+        params.append(session['max_price'])
+    if 'filter_types' in session:
+        filter_type_sql = 'type_ski_id IN ('
+        filter_size = len(session['filter_types'])
+        for i in range(filter_size-1):
+            filter_type_sql+='%s ,'
+            params.append(session['filter_types'][i])
+        filter_type_sql += '%s'
+        params.append(session['filter_types'][filter_size-1])
+        filter_type_sql+=')'
+        conditions.append(filter_type_sql)
+    sql = '''
+          SELECT *, type_ski.libelle_type
+          FROM skis
+          LEFT JOIN type_ski ON skis.type_ski_id = type_ski.id
+          '''
+    if conditions:
+        sql += " WHERE " + " AND ".join(conditions)
+    sql += ' ORDER BY skis.modele_ski;'
+    print(sql)
     cursor = get_db().cursor()
-    cursor.execute(
-        '''
-        SELECT *
-        FROM skis
-        ORDER BY skis.modele_ski;
-        '''
-    )
+    cursor.execute(sql, params)
     skis = cursor.fetchall()
     cursor.execute(
         '''
@@ -339,41 +364,40 @@ def filtre_ski():
 
 @app.route('/ski/filtre', methods=['POST'])
 def filtre_article_valid():
-    filter_word = request.form.get('filter_word', None)
-    min_price = request.form.get('min_price', None)
-    max_price = request.form.get('max_price', None)
-    filter_items = request.form.getlist('filter_items')
-    if filter_word and filter_word != "":
-        message = u'Modèles contenant : ' + filter_word
-        flash(message, 'success')
-    if min_price or max_price:
-        val_min = str(min_price).replace(' ', '').replace(',', '.')
-        val_max = str(max_price).replace(' ', '').replace(',', '.')
-        if val_min.replace('.', '', 1).isdigit() and val_max.replace(
-                '.',
-                '',
-                1,
-        ).isdigit():
-            if float(val_min) < float(val_max):
-                message = u'Prix compris entre : ' + val_min + "€ et " + val_max + "€"
-                flash(message, 'success')
-            else:
-                message = u'min < max'
-                flash(message, 'warning')
+    filter_word = request.form.get('filter_word')
+    min_price = request.form.get('min_price', type=int)
+    max_price = request.form.get('max_price', type=int)
+    filter_types = request.form.getlist('filter_types')
+    if filter_word or filter_word == "":
+        if len(filter_word) > 1 :
+            session["filter_word"] = filter_word
+        elif len(filter_word) == 1 :
+            flash('Votre recherche doit contenir au moins 2 caractères', 'danger')
         else:
-            message = (
-                u'Prix min (' + val_min + ') et prix max (' + val_max + ') doivent '
-                                                                        'être tous '
-                                                                        'les deux des '
-                                                                        'numériques '
-                                                                        'positifs'
-            )
-            flash(message, 'warning')
-    if filter_items and filter_items != []:
-        message = u'Modèles sélectionnés :  '
-        for case in filter_items:
-            message += ' id : ' + case + '  '
-        flash(message, 'success')
+            session.pop('filter_word', None)
+    session.pop('min_price', None)
+    session.pop('max_price', None)
+    if min_price or max_price:
+        if min_price and max_price :
+            if min_price <= max_price:
+                session["min_price"] = min_price
+                session["max_price"] = max_price
+            else:
+                flash('Le prix min doit être inférieur au prix max', 'danger')
+        elif min_price:
+            session["min_price"] = min_price
+        else:
+            session["max_price"] = max_price
+    if filter_types and filter_types != []:
+        session["filter_types"] = filter_types
+    return redirect('/ski/filtre')
+
+@app.route('/ski/filtre/suppr', methods=['GET'])
+def ski_filtre_suppr():
+    session.pop('filter_word',None)
+    session.pop('filter_types',None)
+    session.pop('min_price',None)
+    session.pop('max_price',None)
     return redirect('/ski/filtre')
 
 @app.route('/ski/etat', methods=['GET'])
@@ -386,7 +410,6 @@ def etat_ski():
         '''
     )
     stock = cursor.fetchone()
-    print(stock)
     cursor.execute(
         '''
         SELECT type_ski.id, libelle_type, SUM(prix_achat) cout_stock, SUM(prix_location) cout_stock_location, COUNT(*) nombre_skis 
@@ -397,7 +420,6 @@ def etat_ski():
         '''
     )
     types_ski = cursor.fetchall()
-    print(stock)
     return render_template(
         'ski/etat.html',
         stock=stock,
