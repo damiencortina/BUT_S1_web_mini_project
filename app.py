@@ -165,8 +165,8 @@ def valid_add_ski():
     prix_achat = request.form.get('prix_achat')
     prix_location = request.form.get('prix_location')
     taille = request.form.get('taille')
-    type_ski = request.form.getlist('type_ski_id')
-    image_ski = request.form.get('imageSki')
+    type_ski = request.form.get('type_ski_id')
+    image_ski = request.form.get('image_ski')
     cursor.execute(
         '''
         INSERT INTO skis (modele_ski, date_achat, etat, prix_achat, prix_location, taille, type_ski_id, image_ski) 
@@ -196,7 +196,7 @@ def valid_add_ski():
     ) + ' , prix de location : ' + str(
         request.form.get('prix_location'),
     ) + ' , taille : ' + str(request.form.get('taille')) + ' , image : ' + str(
-        request.form.get('imageSki'),
+        request.form.get('image_ski'),
     )
     )
     flash(message, 'success')
@@ -257,8 +257,16 @@ def valid_edit_ski():
     prix_achat = request.form.get('prix_achat')
     prix_location = request.form.get('prix_location')
     taille = request.form.get('taille')
-    type_ski = request.form.getlist('type_ski_id')
-    image_ski = request.form.get('imageSki')
+    type_ski = request.form.get('type_ski_id', type=int)
+    image_ski = request.form.get('image_ski')
+    print(model_ski)
+    print(date_achat)
+    print(etat)
+    print(prix_achat)
+    print(prix_location)
+    print(taille)
+    print(type_ski)
+    print(image_ski)
     cursor.execute(
         '''
         UPDATE skis 
@@ -287,7 +295,7 @@ def valid_edit_ski():
     ) + ' , prix de location : ' + str(
         request.form.get('prix_location'),
     ) + ' , taille : ' + str(request.form.get('taille')) + ' , image : ' + str(
-        request.form.get('imageSki'),
+        request.form.get('image_ski'),
     ) + ' (id : ' + str(request.form.get('id')) + ')'
     )
     flash(message, 'success')
